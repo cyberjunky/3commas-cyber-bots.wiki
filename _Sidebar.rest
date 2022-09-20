@@ -5,6 +5,7 @@
 --------------------------------------------
 Scripts
 --------------------------------------------
+* `BalanceReport`_
 * `AltRank`_
 * `GalaxyScore`_
 * `CoinMarketCap`_
@@ -20,6 +21,7 @@ Scripts
 * `DealCluster`_
 * `BotWatcher`_
 
+.. _`BalanceReport`: https://github.com/cyberjunky/3commas-cyber-bots/wiki/BalanceReport
 .. _`AltRank`: https://github.com/cyberjunky/3commas-cyber-bots/wiki/AltRank
 .. _`GalaxyScore`: https://github.com/cyberjunky/3commas-cyber-bots/wiki/GalaxyScore
 .. _`CoinMarketCap`: https://github.com/cyberjunky/3commas-cyber-bots/wiki/CoinMarketCap
