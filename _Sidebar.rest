@@ -58,11 +58,13 @@ Installation
 Community
 -----------------------------------------------------------------
 * `Help and Support`_
+* `Report a Bug`_
 * `Contributing`_
 * `Donate`_
 * `Thanks to`_
 
 .. _`Help and Support`: https://github.com/cyberjunky/3commas-cyber-bots/wiki/Help_and_Support
+.. _`Report a Bug`: https://github.com/cyberjunky/3commas-cyber-bots/issues/new
 .. _`Contributing`: https://github.com/cyberjunky/3commas-cyber-bots/wiki/Contributing
 .. _`Donate`: https://github.com/cyberjunky/3commas-cyber-bots/wiki/Donate
 .. _`Thanks to`: https://github.com/cyberjunky/3commas-cyber-bots/wiki/Thanks
