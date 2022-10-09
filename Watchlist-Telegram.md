@@ -49,6 +49,10 @@ The `watchlist` bot helper config file uses this layout:
 -   **eur-botids** - list of zero or more botids for deals with EUR as base.
 -   **usdt-botids** - list of zero or more botids for deals with USDT as base.
 
+-   *[smarttrade]*
+-   **channel-names** - name of the chat channels to monitor.
+-   **amount-usdt** - amount of USDT to use for a single smarttrade.
+-   **amount-btc** - amount of BTC to use for a single smarttrade.
 
 Example: (keys are bogus)
 ```
@@ -89,4 +93,9 @@ busd-botids = [12345, 67890]
 eth-botids = [12345, 67890]
 eur-botids = [12345, 67890]
 usdt-botids = [12345, 67890]
+
+[smarttrade]
+channel-name = [ 'Channel 1', 'Channel 2' ]
+amount-usdt = 100.0
+amount-btc = 0.001
 ```
