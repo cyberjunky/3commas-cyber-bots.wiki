@@ -6,6 +6,8 @@
 Scripts
 --------------------------------------------
 * `BalanceReport`_
+* `MarketCollector`_
+* `BotUpdater`_
 * `AltRank`_
 * `GalaxyScore`_
 * `CoinMarketCap`_
@@ -22,6 +24,8 @@ Scripts
 * `BotWatcher`_
 
 .. _`BalanceReport`: https://github.com/cyberjunky/3commas-cyber-bots/wiki/BalanceReport
+.. _`MarketCollector`: https://github.com/cyberjunky/3commas-cyber-bots/wiki/MarketCollector
+.. _`BotUpdater`: https://github.com/cyberjunky/3commas-cyber-bots/wiki/BotUpdater
 .. _`AltRank`: https://github.com/cyberjunky/3commas-cyber-bots/wiki/AltRank
 .. _`GalaxyScore`: https://github.com/cyberjunky/3commas-cyber-bots/wiki/GalaxyScore
 .. _`CoinMarketCap`: https://github.com/cyberjunky/3commas-cyber-bots/wiki/CoinMarketCap
