@@ -13,6 +13,7 @@ So, the MarketCollector is introduced to combine the data from different sources
 
 Because this script supports fetching data from multiple sources, there are different sections in the configuration:
 - cmc_: fetch data from CoinMarketCap with the percent change compared to BTC, BNB, ETH or USD.
+- altrank_ and galaxyscore_: fetch data from LunarCrush with the Altrank and/or GalaxyScore data.
 - volatility_: fetch data from 3c-tools with the volatility.
 
 NOTE: configure the `timeinterval` correctly. Each section has it's own `timeinterval` and will be examined based on each `timeinterval` as configured in `settings`. So, a section `timeinterval` should be equal or multiply of the `timeinterval` configured in `settings`.
