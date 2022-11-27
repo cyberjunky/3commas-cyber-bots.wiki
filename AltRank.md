@@ -9,6 +9,8 @@ It will monitor LunarCrush's AltRank list and use the Top X to create pairs for 
 
 Same as galaxyscore bot helper except with AltRank data.
 
+Note: when you want to have more control over your data, or have more filtering options to determine which pairs should be set in your bot, use the MarketCollector and BotUpdater scripts.
+
 ### Configuration
 
 The configuration file for `altrank` has the following settings:
