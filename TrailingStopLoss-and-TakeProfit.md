@@ -42,7 +42,9 @@ The great thing is; this is all possible with this script. The `config` of each 
 - The second configuration could have a `activation-percentage` of 3.0%, an `initial-stoploss-percentage` of 2.0% and the `increment-factors` are greater than 0.0 (enabled).
 This will result in a fixed SL of 0.5% when the profit reaches 2.0%. Even when the price or market dumps, you don't end up with a red bag because of this SL. Between 2.0% and the 3.0%, the SL remains untouched. As soon as the profit reaches the 3.0%, the second configuration will be used and the SL is directly set to 2.0%; and from there the trailing starts. 
 
-See the configuration below as an example on how to do this.
+See the configuration below as an example on how to achieve this.
+
+Note: the config is order sensitive! This means it must be sorted by having the lowest `activation-percentage` first and only increasing. When you want to apply different rules for the same `activation-percentage` based on the `activation-so-count`, you must sort it by increasing `activation-so-count`.
 
 ### In depth
 The percentages and how the stoploss works at 3C can be confusing. Please read the following document to understand this better: [in-depth](docs/trailingstoploss_tp-in-depth.pdf)
@@ -90,7 +92,7 @@ notify-urls = [ "tgram://9995888120:BoJPor6opeHyxx5VVZPX-BoJPor6opeHyxx5VVZPX/" 
 
 [tsl_tp_default]
 botids = [ 123456 ]
-config = [{"activation-percentage": "2.0","initial-stoploss-percentage": "0.5","sl-timeout": "0","sl-increment-factor": "0.0","tp-increment-factor": "0.0"},{"activation-percentage": "3.0","initial-stoploss-percentage": "2.0","sl-timeout": "800","sl-increment-factor": "0.4","tp-increment-factor": "0.4"}]
+config = [{"activation-percentage": "2.0","initial-stoploss-percentage": "0.5","sl-timeout": "0","activation-so-count": "0","sl-increment-factor": "0.0","tp-increment-factor": "0.0"},{"activation-percentage": "3.0","initial-stoploss-percentage": "2.0","sl-timeout": "800","activation-so-count": "0","sl-increment-factor": "0.4","tp-increment-factor": "0.4"}]
 
 ```
 
