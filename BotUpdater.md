@@ -7,13 +7,15 @@ It will refresh the pair(s) of your bot(s) based on the shared database (see [Ma
 
 ### How does it work?
 
-This script requires the shared database from [MarketCollector] to be available, using the SHAREDIR option. It will read this database and use the configured filters to fetch the matching coins from the database. Then, the correct pairs are determined because BTC, BNB and ETH are fixed but USD can become USDT, BUSD or EUR. The determined pairs are checked against the exchange and local blacklist (if the BLACKLIST option is used) to determine if they are valid. 
+This script requires the shared database from [MarketCollector] to be available, using the SHAREDIR option. It will read this database and use the configured filters to fetch the matching coins from the database build by the MarketCollector. Then, the correct base for the pairs is determined (BTC, BNB and ETH are fixed) because USD can become USDT, BUSD or EUR. The determined pairs are checked against the exchange and local blacklist (if the BLACKLIST option is used) to determine if they are valid. 
 
 Then this script will try to read a `.pairexclude` file for each configured bot. If a pair is listed in the file it will be excluded from the pairs before updating the bot. This can be usefull when also using the DealCluster script in parallel with this script (both should have the same SHAREDIR).
 
 If this is the case -and the current pairs are different than the current ones- the bot(s) are updated. After this the bot helper will sleep for the set interval time, after which it will repeat these steps.
 
 3Commas does not allow a bot without trading pairs, however, based on the configuration and market an empty list can be the result. Enable `allowmaxdealchange` and `allowbotstopstart` to decrease the number of active deals, or stop the bot when no pairs are available. When the bot is stopped, and there are pairs available again, it will be started.
+
+There are several filteroptions available and they are described below. Also an optional list of conditions can be used to determine if the bots within the configured section can only be enabled when this condition is met (for example only when BTC is increasing in price).
 
 NOTE: the 'Trading 24h minimal volume' value in your bot(s) can be used to prevent deals with low volume. Random pairs can be excluded using the blacklist.
 
@@ -48,7 +50,13 @@ This is the layout of the config file used by the `coinmarketcap.py` bot helper:
 -   **percent-change-1h** - list with two values; minimum and maximum percentage of change (increase or decrease) allowed in this timeframe. Leave empty to disable.
 -   **percent-change-24h** - list with two values; minimum and maximum percentage of change (increase or decrease) allowed in this timeframe. Leave empty to disable.
 -   **percent-change-7d** - list with two values; minimum and maximum percentage of change (increase or decrease) allowed in this timeframe. Leave empty to disable.
+-   **percent-change-14d** - list with two values; minimum and maximum percentage of change (increase or decrease) allowed in this timeframe. Leave empty to disable.
+-   **percent-change-30d** - list with two values; minimum and maximum percentage of change (increase or decrease) allowed in this timeframe. Leave empty to disable.
+-   **percent-change-200d** - list with two values; minimum and maximum percentage of change (increase or decrease) allowed in this timeframe. Leave empty to disable.
+-   **percent-change-1y** - list with two values; minimum and maximum percentage of change (increase or decrease) allowed in this timeframe. Leave empty to disable.
 -   **volatility-24h** - list with two values; minimum and maximum percentage of change (increase or decrease) allowed in this timeframe. Leave empty to disable.
+-   **condition** - list of condition objects and used to enable (conditions met) or disable (condtions not met) bots. Each object in this list must consist of a pair and one of the `percent-change-` options of above. An empty `condition` list means there are no conditions (and the condition will always evaluate as met).
+-   **description** - description for this section.
 
 
 Example: (keys are bogus)
@@ -72,10 +80,16 @@ base = BTC
 cmc-rank = [0, 250]
 altrank = []
 galaxyscore = []
-percent-change-1h = []
-percent-change-24h = [0.0, 20.0]
-percent-change-7d = [0.0, 40.0]
+percent-change-1h = [-5.0, 5.0]
+percent-change-24h = []
+percent-change-7d = []
+percent-change-14d = []
+percent-change-30d = []
+percent-change-200d = []
+percent-change-1y = []
 volatility-24h = []
+condition = [{"pair": "USD_BTC", "percent-change-1h": [0.7, 3.5]}, {"pair": "USD_BTC", "percent-change-24h": [-0.5, 2.5]}]
+description = some description
 ```
 
 ### Example output
