@@ -13,8 +13,13 @@ So, the MarketCollector is introduced to combine the data from different sources
 
 Because this script supports fetching data from multiple sources, there are different sections in the configuration:
 - cmc_: fetch data from CoinMarketCap with the percent change compared to BTC, BNB, ETH or USD.
+- cg_: fetch data from CoinGecko with the percent change compared to BTC, BNB, ETH or USD.
 - altrank_ and galaxyscore_: fetch data from LunarCrush with the Altrank and/or GalaxyScore data.
 - volatility_: fetch data from 3c-tools with the volatility.
+
+Because both CoinMarketCap and CoinGecko can be used, one of them needs to be configured (using `index-provider`) as the main indexer. This indexer is used to fetch the rank and coins from. The other source is only used to update the percent change in price for several periods for.
+
+Because there can be a lot of updates in the background, the `notify-succesfull-update` can be set to False to prevent receiving a lot of notifications only reporting the update was succesfull. For warnings and errors, or other exceptions, a notification is always send (if configured).
 
 NOTE: configure the `timeinterval` correctly. Each section has it's own `timeinterval` and will be examined based on each `timeinterval` as configured in `settings`. So, a section `timeinterval` should be equal or multiply of the `timeinterval` configured in `settings`.
 
@@ -30,6 +35,8 @@ This is the layout of the config file used by the `marketcollector.py` bot helpe
 -   **debug** - set to true to enable debug logging to file. (default is False)
 -   **logrotate** - number of days to keep logs. (default = 7)
 -   **cmc-apikey** - your CoinMarketCap API key value.
+-   **cg-apikey** - your CoinGecko API key value if you have a paid plan (not required).
+-   **index-provider** - default index to use (CoinMarketCap or CoinGecko).
 -   **notifications** - set to true to enable notifications. (default = False)
 -   **notify-urls** - one or a list of apprise notify urls, each in " " seperated with commas. See [Apprise website](https://github.com/caronc/apprise) for more information.
 
@@ -37,16 +44,26 @@ This is the layout of the config file used by the `marketcollector.py` bot helpe
 -   **start-number** - start number for the pairs to request (exclude first x). (default is 1)
 -   **end-number** - end number for the pairs to request. (default is 200)
 -   **timeinterval** - update timeinterval in seconds for this specific section. (default is 86400)
--   **max-percent-compared-to** - what to compare the percent change to (BTC, ETH, EUR or USD)
+-   **percent-change-compared-to** - what to compare the percent change to (BTC, ETH, EUR or USD)
+-   **notify-succesfull-update** - send notification using Apprise on succesfull update (default = True)
+
+-   *[cg_btc]*
+-   **start-number** - start number for the pairs to request (exclude first x). (default is 1)
+-   **end-number** - end number for the pairs to request. (default is 200)
+-   **timeinterval** - update timeinterval in seconds for this specific section. (default is 86400)
+-   **percent-change-compared-to** - what to compare the percent change to (BTC, ETH, EUR or USD)
+-   **notify-succesfull-update** - send notification using Apprise on succesfull update (default = True)
 
 -   *[altrank_default]*
 -   **timeinterval** - update timeinterval in seconds for this specific section. (default is 86400)
 -   **lc-apikey** - your LunarCrush API key value.
 -   **lc-fetchlimit** - number of entries to fetch.
+-   **notify-succesfull-update** - send notification using Apprise on succesfull update (default = True)
 
 -   *[volatility_default]*
 -   **timeinterval** - update timeinterval in seconds for this specific section. (default is 86400)
 -   **lists** - list with one or more list names. (default is "binance_spot_busd_highest_volatility_day", "binance_spot_usdt_highest_volatility_day", "coinbase_spot_usd_highest_volatility_day")
+-   **notify-succesfull-update** - send notification using Apprise on succesfull update (default = True)
 
 Example: (keys are bogus)
 ```
@@ -56,6 +73,8 @@ timeinterval = 86400
 debug = False
 logrotate = 14
 cmc-apikey = 4czrn2yo3la4h4179grp2
+cg-apikey = 
+index-provider = CoinMarketCap
 notifications = True
 notify-urls = [ "tgram://9995888120:BoJPor6opeHyxx5VVZPX-BoJPor6opeHyxx5VVZPX/" ]
 
@@ -63,27 +82,39 @@ notify-urls = [ "tgram://9995888120:BoJPor6opeHyxx5VVZPX-BoJPor6opeHyxx5VVZPX/" 
 start-number = 1
 end-number = 200
 timeinterval = 86400
-max-percent-compared-to = BTC
+percent-change-compared-to = BTC
+notify-succesfull-update = True
 
 [cmc_usd]
 start-number = 1
 end-number = 200
 timeinterval = 86400
-max-percent-compared-to = USD
+percent-change-compared-to = USD
+notify-succesfull-update = True
+
+[cg_usd]
+start-number = 1
+end-number = 200
+timeinterval = 3600
+percent-change-compared-to = USD
+notify-succesfull-update = True
 
 [altrank_default]
 timeinterval = 86400
 lc-apikey = 1234
 lc-fetchlimit = 200
+notify-succesfull-update = True
 
 [galaxyscore_default]
 timeinterval = 86400
 lc-apikey = 1234
 lc-fetchlimit = 200
+notify-succesfull-update = True
 
 [volatility_default]
 timeinterval = 86400
 lists: ['binance_spot_busd_highest_volatility_day', 'binance_spot_usdt_highest_volatility_day', 'coinbase_spot_usd_highest_volatility_day']
+notify-succesfull-update = False
 ```
 
 ### Example output
