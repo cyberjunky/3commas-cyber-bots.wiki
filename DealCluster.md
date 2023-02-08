@@ -15,7 +15,7 @@ Notice you can create more than one cluster as long as each section starts with 
 
 When the SHAREDIR option is used, this script will create a `.pairexclude` file for each bot within a configured cluster. This file contains the pairs which have been disabled and can be used by other scripts to prevent enabling these pairs and triggering new deals, making this script ineffective.
 
-Note: sometimes 3C deals can be opened within seconds and there is nothing this script can do to prevent it. Shorter intervals will decrease this possibility, but also beware 3C has a rate limit so do not go that low (the author used a minimum of 120 seconds).
+Note: the latest version supports the use of WebSockets meaning updates are reveived from 3C regarding opened and closed deals. This means in most cases the script is fast enough to prevent a second deal within seconds on another bot. Therefor the interval of this script can be set to one hour or so, as safety to check if the administration is still up to date.
 
 
 Author of this script is [amargedon](https://github.com/amargedon).
