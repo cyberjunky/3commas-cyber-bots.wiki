@@ -21,6 +21,8 @@ NOTE: the 'Trading 24h minimal volume' value in your bot(s) can be used to preve
 
 NOTE: configure the `timeinterval` correctly. Each section has it's own `timeinterval` and will be examined based on each `timeinterval` as configured in `settings`. So, a section `timeinterval` should be equal or multiply of the `timeinterval` configured in `settings`.
 
+NOTE: the `percent-change` of 14d, 30d, 200d and 1y will only have effect when the MarketCollector is importing data from CoinGecko (as CoinMarketCap doesn't have data for these periods).
+
 Author of this script is [amargedon](https://github.com/amargedon).
 
 ### Configuration
