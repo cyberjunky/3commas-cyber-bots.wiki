@@ -23,7 +23,6 @@ This is the layout of the config file used by the `compound.py` bot helper:
 -   **timeinterval** - update timeinterval in Seconds. (default is 3600)
 -   **debug** - set to true to enable debug logging to file. (default is False)
 -   **logrotate** - number of days to keep logs. (default = 7)
--   **botids** - a list of bot id's to manage separated with commas.
 -   **default-profittocompound** - ratio of profit to compound (1.0 = 100%, 0.85 = 85% etc).
 -   **3c-apikey** - your 3Commas API key value.
 -   **3c-apisecret** - your 3Commas API key secret value.
