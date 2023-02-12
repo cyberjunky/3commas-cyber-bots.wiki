@@ -138,6 +138,11 @@ safety-config = [{"activation-percentage": "0.25","activation-so-count": "0","in
 safety-mode = merge
 ```
 
-### Example output
+### Example output for Profit
 
-![Trailingstoploss_tp](images/trailingstoploss_tp.png)
+![Trailingstoploss_tp](images/trailingstoploss_tp-profit.png)
+
+
+### Example output for Safety
+
+![Trailingstoploss_tp](images/trailingstoploss_tp-safety.png)
