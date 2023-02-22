@@ -32,7 +32,8 @@ This is the layout of the config file used by the `marketcollector.py` bot helpe
 -   *[settings]*
 -   **timezone** - timezone. (default is 'Europe/Amsterdam')
 -   **timeinterval** - update timeinterval in seconds. (default is 86400)
--   **debug** - set to true to enable debug logging to file. (default is False)
+-   **debug** - set to True to enable debug logging to file. (default is False)
+-   **debug-log-query** - set to True to log SQL queries. (default is False)
 -   **logrotate** - number of days to keep logs. (default = 7)
 -   **cmc-apikey** - your CoinMarketCap API key value.
 -   **cg-apikey** - your CoinGecko API key value if you have a paid plan (not required).
@@ -45,25 +46,25 @@ This is the layout of the config file used by the `marketcollector.py` bot helpe
 -   **end-number** - end number for the pairs to request. (default is 200)
 -   **timeinterval** - update timeinterval in seconds for this specific section. (default is 86400)
 -   **percent-change-compared-to** - what to compare the percent change to (BTC, ETH, EUR or USD)
--   **notify-succesfull-update** - send notification using Apprise on succesfull update (default = True)
+-   **notify-succesful-update** - send notification using Apprise on succesful update (default = True)
 
 -   *[cg_btc]*
 -   **start-number** - start number for the pairs to request (exclude first x). (default is 1)
 -   **end-number** - end number for the pairs to request. (default is 200)
 -   **timeinterval** - update timeinterval in seconds for this specific section. (default is 86400)
 -   **percent-change-compared-to** - what to compare the percent change to (BTC, ETH, EUR or USD)
--   **notify-succesfull-update** - send notification using Apprise on succesfull update (default = True)
+-   **notify-succesful-update** - send notification using Apprise on succesful update (default = True)
 
 -   *[altrank_default]*
 -   **timeinterval** - update timeinterval in seconds for this specific section. (default is 86400)
 -   **lc-apikey** - your LunarCrush API key value.
 -   **lc-fetchlimit** - number of entries to fetch.
--   **notify-succesfull-update** - send notification using Apprise on succesfull update (default = True)
+-   **notify-succesful-update** - send notification using Apprise on succesful update (default = True)
 
 -   *[volatility_default]*
 -   **timeinterval** - update timeinterval in seconds for this specific section. (default is 86400)
 -   **lists** - list with one or more list names. (default is "binance_spot_busd_highest_volatility_day", "binance_spot_usdt_highest_volatility_day", "coinbase_spot_usd_highest_volatility_day")
--   **notify-succesfull-update** - send notification using Apprise on succesfull update (default = True)
+-   **notify-succesful-update** - send notification using Apprise on succesful update (default = True)
 
 Example: (keys are bogus)
 ```
@@ -71,6 +72,7 @@ Example: (keys are bogus)
 timezone = Europe/Amsterdam
 timeinterval = 86400
 debug = False
+debug-log-query = False
 logrotate = 14
 cmc-apikey = 4czrn2yo3la4h4179grp2
 cg-apikey = 
@@ -83,38 +85,38 @@ start-number = 1
 end-number = 200
 timeinterval = 86400
 percent-change-compared-to = BTC
-notify-succesfull-update = True
+notify-succesful-update = True
 
 [cmc_usd]
 start-number = 1
 end-number = 200
 timeinterval = 86400
 percent-change-compared-to = USD
-notify-succesfull-update = True
+notify-succesful-update = True
 
 [cg_usd]
 start-number = 1
 end-number = 200
 timeinterval = 3600
 percent-change-compared-to = USD
-notify-succesfull-update = True
+notify-succesful-update = True
 
 [altrank_default]
 timeinterval = 86400
 lc-apikey = 1234
 lc-fetchlimit = 200
-notify-succesfull-update = True
+notify-succesful-update = True
 
 [galaxyscore_default]
 timeinterval = 86400
 lc-apikey = 1234
 lc-fetchlimit = 200
-notify-succesfull-update = True
+notify-succesful-update = True
 
 [volatility_default]
 timeinterval = 86400
 lists: ['binance_spot_busd_highest_volatility_day', 'binance_spot_usdt_highest_volatility_day', 'coinbase_spot_usd_highest_volatility_day']
-notify-succesfull-update = False
+notify-succesful-update = False
 ```
 
 ### Example output
