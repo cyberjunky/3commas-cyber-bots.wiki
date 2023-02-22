@@ -32,7 +32,8 @@ This is the layout of the config file used by the `coinmarketcap.py` bot helper:
 -   *[settings]*
 -   **timezone** - timezone. (default is 'Europe/Amsterdam')
 -   **timeinterval** - update timeinterval in seconds. (default is 86400)
--   **debug** - set to true to enable debug logging to file. (default is False)
+-   **debug** - set to True to enable debug logging to file. (default is False)
+-   **debug-log-query** - set to True to log SQL queries. (default is False)
 -   **logrotate** - number of days to keep logs. (default = 7)
 -   **3c-apikey** - your 3Commas API key value.
 -   **3c-apisecret** - your 3Commas API key secret value.
@@ -58,8 +59,10 @@ This is the layout of the config file used by the `coinmarketcap.py` bot helper:
 -   **percent-change-1y** - list with two values; minimum and maximum percentage of change (increase or decrease) allowed in this timeframe. Leave empty to disable.
 -   **volatility-24h** - list with two values; minimum and maximum percentage of change (increase or decrease) allowed in this timeframe. Leave empty to disable.
 -   **condition** - list of condition objects and used to enable (conditions met) or disable (condtions not met) bots. Each object in this list must consist of a pair and one of the `percent-change-` options of above. An empty `condition` list means there are no conditions (and the condition will always evaluate as met).
+-   **coin-whitelist** - list of coins to whitelist, specifically for the bot(s) within this section. These coins are the only coins that will be used for any configured filters and updating the bot(s). (surround each coin with single quotes, for example ['BTC', 'ETH'])
+-   **coin-blacklist** - list of coins to blacklist, specifically for the bot(s) within this section. These coins will be removed from the list of pairs before updating the bot(s). (surround each coin with single quotes, for example ['BTC', 'ETH'])
 -   **description** - description for this section.
-
+-   **notify-succesful-update** - send notification using Apprise on succesful update (default = True)
 
 Example: (keys are bogus)
 ```
@@ -67,6 +70,7 @@ Example: (keys are bogus)
 timezone = Europe/Amsterdam
 timeinterval = 86400
 debug = False
+debug-log-query = False
 logrotate = 14
 3c-apikey = 4mzhnpio6la4h1158ylt2
 3c-apisecret = 4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt
@@ -91,7 +95,10 @@ percent-change-200d = []
 percent-change-1y = []
 volatility-24h = []
 condition = [{"pair": "USD_BTC", "percent-change-1h": [0.7, 3.5]}, {"pair": "USD_BTC", "percent-change-24h": [-0.5, 2.5]}]
+coin-whitelist = []
+coin-blacklist = []
 description = some description
+notify-succesful-update = True
 ```
 
 ### Example output
