@@ -25,6 +25,8 @@ Then the bot helper will sleep for the set interval time, after which it will re
 This script can be used for multiple bots with different TSL, SO and TP settings by creating multiple tsl_tp_ sections in the configuration file. Each section is processed as described above. Make sure each section starts with tsl_tp_ between the square brackets, what follows does not matter and can be used to give a descriptive name for yourself.
 
 ### Profit
+This script will take over the trailing take profit from 3C, so make sure TTP is disabled for your bot(s) and deal(s). Advantage is the limit order is already in the orderbook, so on a sudden pump the deal will close as with the 3C TTP functionality the market order could be left unfilled. 
+
 If the profit is above or equal to activation-percentage, the initial SL is calculated, like so:  
 
 `new_stoploss = initial-stoploss + (actual_profit_percentage - activation_percentage)`
