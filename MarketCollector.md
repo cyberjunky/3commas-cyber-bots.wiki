@@ -45,26 +45,28 @@ This is the layout of the config file used by the `marketcollector.py` bot helpe
 -   **start-number** - start number for the pairs to request (exclude first x). (default is 1)
 -   **end-number** - end number for the pairs to request. (default is 200)
 -   **timeinterval** - update timeinterval in seconds for this specific section. (default is 86400)
--   **percent-change-compared-to** - what to compare the percent change to (BTC, ETH, EUR or USD)
--   **notify-succesful-update** - send notification using Apprise on succesful update (default = True)
+-   **percent-change-compared-to** - what to compare the percent change to (BTC, ETH, EUR or USD).
+-   **notify-succesful-update** - send notification using Apprise on succesful update. (default = True)
 
 -   *[cg_btc]*
 -   **start-number** - start number for the pairs to request (exclude first x). (default is 1)
 -   **end-number** - end number for the pairs to request. (default is 200)
 -   **timeinterval** - update timeinterval in seconds for this specific section. (default is 86400)
--   **percent-change-compared-to** - what to compare the percent change to (BTC, ETH, EUR or USD)
--   **notify-succesful-update** - send notification using Apprise on succesful update (default = True)
+-   **percent-change-compared-to** - what to compare the percent change to (BTC, ETH, EUR or USD).
+-   **notify-succesful-update** - send notification using Apprise on succesful update. (default = True)
+-   **request-delay-sec** - number of seconds between each request when fetching more than 250 coins. This property is not required in the configuration. (default = 1)
+-   **ratelimit-retry-sec** - number of seconds to retry on after receiving a rate limit (429) error. This property is not required in the configuration. (default = 60)
 
 -   *[altrank_default]*
 -   **timeinterval** - update timeinterval in seconds for this specific section. (default is 86400)
 -   **lc-apikey** - your LunarCrush API key value.
 -   **lc-fetchlimit** - number of entries to fetch.
--   **notify-succesful-update** - send notification using Apprise on succesful update (default = True)
+-   **notify-succesful-update** - send notification using Apprise on succesful update. (default = True)
 
 -   *[volatility_default]*
 -   **timeinterval** - update timeinterval in seconds for this specific section. (default is 86400)
 -   **lists** - list with one or more list names. (default is "binance_spot_busd_highest_volatility_day", "binance_spot_usdt_highest_volatility_day", "coinbase_spot_usd_highest_volatility_day")
--   **notify-succesful-update** - send notification using Apprise on succesful update (default = True)
+-   **notify-succesful-update** - send notification using Apprise on succesful update. (default = True)
 
 Example: (keys are bogus)
 ```
