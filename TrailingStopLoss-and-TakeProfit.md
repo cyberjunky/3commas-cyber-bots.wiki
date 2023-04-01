@@ -98,25 +98,24 @@ This is the layout of the config file used by the `trailingstoploss_tp.py` bot h
 - **3c-apisecret** - your 3Commas API key secret value.
 - **notifications** - set to true to enable notifications. (default = False)
 - **notify-urls** - one or a list of apprise notify urls, each in " " seperated with commas. See [Apprise website](https://github.com/caronc/apprise) for more information.
-- **notify-trailing-update** - when trailing starts a notification is send always, this option controls whether notifications about trailing updates are send. (default = True)
+- **notify-trailing-start** - controls whether notifications about trailing start are send. (default = True)
+- **notify-trailing-update** - controls whether notifications about trailing update are send. (default = True)
 - **notify-trailing-reset** - sometimes the profit makes a hugh jump, resulting in incorrect trailing levels (buying a SO above the configured percentage, for example) which are prevented and the trailing will be reset. This option controls if there is notification send. (default = True)
 
 - *[tsl_tp_]*
 - **botids** - a list of bot id's to manage separated with commas.
 - **profit-config** - a list of objects with the settings for the profit configuration.
-- *object*
-- **activation-percentage** - from % of profit this object is valid for.
-- **initial-stoploss-percentage** - % of stoploss to set when activation-percentage is reached.
-- **sl-timeout** - stoploss timeout in seconds. (default = 0)
-- **activation-so-count** - don't activate before this number of safety order's are active for deal. (default = 0)
-- **sl-increment-factor** - % to increase the SL with, based on % profit after activation-percentage.
-- **tp-increment-factor** - % to increase the TP with, based on % profit after activation-percentage.
+    - **activation-percentage** - from % of profit this object is valid for.
+    - **initial-stoploss-percentage** - % of stoploss to set when activation-percentage is reached.
+    - **sl-timeout** - stoploss timeout in seconds. (default = 0)
+    - **activation-so-count** - don't activate before this number of safety order's are active for deal. (default = 0)
+    - **sl-increment-factor** - % to increase the SL with, based on % profit after activation-percentage.
+    - **tp-increment-factor** - % to increase the TP with, based on % profit after activation-percentage.
 - **safety-config** - a list of objects with the settings for the safety configuration.
-- *object*
-- **activation-percentage** - from % of profit this object is valid for.
-- **activation-so-count** - don't activate before this number of safety order's are active for deal. (default = 0)
-- **initial-buy-percentage** - % to add to the configured Safety Order percentage.
-- **buy-increment-factor** - % to increase the Add Funds percentage with, based on % profit after activation-percentage and keeping the initial-buy-percentage into account.
+    - **activation-percentage** - from % of profit this object is valid for.
+    - **activation-so-count** - don't activate before this number of safety order's are active for deal. (default = 0)
+    - **initial-buy-percentage** - % to add to the configured Safety Order percentage.
+    - **buy-increment-factor** - % to increase the Add Funds percentage with, based on % profit after activation-percentage and keeping the initial-buy-percentage into account.
 - **safety-mode** - the safety mode to use. For now only `merge` is supported. (default = merge)
 
 
@@ -132,6 +131,9 @@ logrotate = 7
 3c-apisecret = 4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt
 notifications = True
 notify-urls = [ "tgram://9995888120:BoJPor6opeHyxx5VVZPX-BoJPor6opeHyxx5VVZPX/" ]
+notify-trailing-start = True
+notify-trailing-update = True
+notify-trailing-reset = True
 
 [tsl_tp_default]
 botids = [ 123456 ]
