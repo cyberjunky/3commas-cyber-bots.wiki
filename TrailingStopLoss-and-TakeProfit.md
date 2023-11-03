@@ -89,34 +89,35 @@ Author of this script is [amargedon](https://github.com/amargedon).
 
 This is the layout of the config file used by the `trailingstoploss_tp.py` bot helper:
 
-- **timezone** - timezone. (default is 'Europe/Amsterdam')
-- **check-interval** - update interval in Seconds when no deals with SL are active. (default is 120)
-- **monitorinterval** - update interval in Seconds when there are deals with SL active. (default is 60)
-- **debug** - set to true to enable debug logging to file. (default is False)
-- **logrotate** - number of days to keep logs. (default = 7)
-- **3c-apikey** - your 3Commas API key value.
-- **3c-apisecret** - your 3Commas API key secret value.
-- **notifications** - set to true to enable notifications. (default = False)
-- **notify-urls** - one or a list of apprise notify urls, each in " " seperated with commas. See [Apprise website](https://github.com/caronc/apprise) for more information.
-- **notify-trailing-start** - controls whether notifications about trailing start are send. (default = True)
-- **notify-trailing-update** - controls whether notifications about trailing update are send. (default = True)
-- **notify-trailing-reset** - sometimes the profit makes a hugh jump, resulting in incorrect trailing levels (buying a SO above the configured percentage, for example) which are prevented and the trailing will be reset. This option controls if there is notification send. (default = True)
+-   **timezone** - timezone. (default is 'Europe/Amsterdam')
+-   **check-interval** - update interval in Seconds when no deals with SL are active. (default is 120)
+-   **monitorinterval** - update interval in Seconds when there are deals with SL active. (default is 60)
+-   **debug** - set to true to enable debug logging to file. (default is False)
+-   **logrotate** - number of days to keep logs. (default = 7)
+-   **3c-apikey** - your 3Commas API key value.
+-   **3c-apisecret** - your 3Commas API key secret value.
+-   **3c-apikey-path** - path to your own generated RSA private key, or empty.
+-   **notifications** - set to true to enable notifications. (default = False)
+-   **notify-urls** - one or a list of apprise notify urls, each in " " seperated with commas. See [Apprise website](https://github.com/caronc/apprise) for more information.
+-   **notify-trailing-start** - controls whether notifications about trailing start are send. (default = True)
+-   **notify-trailing-update** - controls whether notifications about trailing update are send. (default = True)
+-   **notify-trailing-reset** - sometimes the profit makes a hugh jump, resulting in incorrect trailing levels (buying a SO above the configured percentage, for example) which are prevented and the trailing will be reset. This option controls if there is notification send. (default = True)
 
-- *[tsl_tp_]*
-- **botids** - a list of bot id's to manage separated with commas.
-- **profit-config** - a list of objects with the settings for the profit configuration.
+-   *[tsl_tp_]*
+-   **botids** - a list of bot id's to manage separated with commas.
+-   **profit-config** - a list of objects with the settings for the profit configuration.
     - **activation-percentage** - from % of profit this object is valid for.
     - **initial-stoploss-percentage** - % of stoploss to set when activation-percentage is reached.
     - **sl-timeout** - stoploss timeout in seconds. (default = 0)
     - **activation-so-count** - don't activate before this number of safety order's are active for deal. (default = 0)
     - **sl-increment-factor** - % to increase the SL with, based on % profit after activation-percentage.
     - **tp-increment-factor** - % to increase the TP with, based on % profit after activation-percentage.
-- **safety-config** - a list of objects with the settings for the safety configuration.
+-   **safety-config** - a list of objects with the settings for the safety configuration.
     - **activation-percentage** - from % of profit this object is valid for.
     - **activation-so-count** - don't activate before this number of safety order's are active for deal. (default = 0)
     - **initial-buy-percentage** - % to add to the configured Safety Order percentage.
     - **buy-increment-factor** - % to increase the Add Funds percentage with, based on % profit after activation-percentage and keeping the initial-buy-percentage into account.
-- **safety-mode** - the safety mode to use. For now only `merge` is supported. (default = merge)
+-   **safety-mode** - the safety mode to use. For now only `merge` is supported. (default = merge)
 
 
 Example: (keys are bogus)
@@ -129,6 +130,7 @@ debug = False
 logrotate = 7
 3c-apikey = 4mzhnpio6la4h1158ylt2
 3c-apisecret = 4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt
+3c-apikey-path = 
 notifications = True
 notify-urls = [ "tgram://9995888120:BoJPor6opeHyxx5VVZPX-BoJPor6opeHyxx5VVZPX/" ]
 notify-trailing-start = True

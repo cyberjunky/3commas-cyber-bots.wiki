@@ -33,6 +33,7 @@ The configuration file for `balancereport` has the following settings:
 -   **logrotate** - number of days to keep logs. (default = 7)
 -   **3c-apikey** - your 3Commas API key value.
 -   **3c-apisecret** - your 3Commas API key secret value.
+-   **3c-apikey-path** - path to your own generated RSA private key, or empty.
 -   **notifications** - set to true to enable notifications. (default = False)
 -   **notify-urls** - one or a list of apprise notify urls, each in " " seperated with commas. See [Apprise website](https://github.com/caronc/apprise) for more information.
 -   **conditional-botids** - a list of bot id's separated with commas. Bot(s) can be enabled and disabled by the BotUpdater script, or you, and when disabled the required funds are not included in the overview. In order to make sure these funds are included the id of the bot(s) can be added to this list.
@@ -46,6 +47,7 @@ debug = False
 logrotate = 7
 3c-apikey = 4mzhnpio6la4h1158ylt2
 3c-apisecret = 4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt
+3c-apikey-path = 
 notifications = True
 notify-urls = [ "tgram://9995888120:BoJPor6opeHyxx5VVZPX-BoJPor6opeHyxx5VVZPX/" ]
 conditional-botids = [12345, 67890]

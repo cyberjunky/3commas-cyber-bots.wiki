@@ -39,6 +39,7 @@ The configuration file for `tpincrement` contains the following settings:
 -   **increment-step-scale** - a list of increment percentages for the safety orders.
 -   **3c-apikey** - your 3Commas API key value.
 -   **3c-apisecret** - your 3Commas API key secret value.
+-   **3c-apikey-path** - path to your own generated RSA private key, or empty.
 -   **notifications** - set to true to enable notifications. (default = False)
 -   **notify-urls** - one or a list of apprise notify urls, each in " " seperated with commas. See [Apprise website](https://github.com/caronc/apprise) for more information.
 
@@ -53,6 +54,7 @@ usdt-botid = 123456
 btc-botid = 789012
 3c-apikey = 4mzhnpio6la4h1158ylt2
 3c-apisecret = 4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt
+3c-apikey-path = 
 tgram-phone-number = +316512345678
 tgram-api-id = 1234566
 tgram-api-hash = o6la4h1158ylt4mzhnpio6la

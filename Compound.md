@@ -26,6 +26,7 @@ This is the layout of the config file used by the `compound.py` bot helper:
 -   **default-profittocompound** - ratio of profit to compound (1.0 = 100%, 0.85 = 85% etc).
 -   **3c-apikey** - your 3Commas API key value.
 -   **3c-apisecret** - your 3Commas API key secret value.
+-   **3c-apikey-path** - path to your own generated RSA private key, or empty.
 -   **notifications** - set to true to enable notifications. (default = False)
 -   **notify-urls** - one or a list of apprise notify urls, each in " " seperated with commas. See [Apprise website](https://github.com/caronc/apprise) for more information.
 
@@ -47,6 +48,7 @@ botids = [ 123456 ]
 profittocompound = 1.0
 3c-apikey = 4mzhnpio6la4h1158ylt2
 3c-apisecret = 4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt
+3c-apikey-path = 
 notifications = True
 notify-urls = [ "tgram://9995888120:BoJPor6opeHyxx5VVZPX-BoJPor6opeHyxx5VVZPX/" ]
 

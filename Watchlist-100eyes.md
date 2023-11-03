@@ -26,6 +26,7 @@ The `watchlist` bot helper config file uses this layout:
 -   **numberofpairs** - number of pairs to update your bots with. (default is 10)
 -   **3c-apikey** - your 3Commas API key value.
 -   **3c-apisecret** - your 3Commas API key secret value.
+-   **3c-apikey-path** - path to your own generated RSA private key, or empty.
 -   **tgram-phone-number** - your Telegram phone number, needed for first time authorisation code. (session will be cached in watchlist.session)
 -   **tgram-api-id** - your telegram API id.
 -   **tgram-api-hash** - your telegram API hash.
@@ -45,6 +46,7 @@ usdt-botid = [ 123456 ]
 btc-botid = [ 789012 ]
 3c-apikey = 4mzhnpio6la4h1158ylt2
 3c-apisecret = 4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt4mzhnpio6la4h1158ylt
+3c-apikey-path = 
 tgram-phone-number = +316512345678
 tgram-api-id = 1234566
 tgram-api-hash = o6la4h1158ylt4mzhnpio6la
